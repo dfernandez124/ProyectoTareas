@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de Tareas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+     <h1>Organizador de Tareas</h1>
+    <form id="formTareas" class="task-form">
+        <input type="text" id="titulo" placeholder="Título de la tarea" required>
+        <textarea id="descripcion" placeholder="Descripción"></textarea>
+        <input type="date" id="fecha" required>
+        <button type="submit">Agregar tarea</button>
+    </form>
+    <div class="controls">
+        <label>Ordenar por:</label>
+        <select id="ordenar">
+            <option value="fecha">Fecha</option>
+            <option value="titulo">Título</option>
+        </select>
+
+        <label>Mostrar:</label>
+        <select id="filtro">
+            <option value="all">Todas</option>
+            <option value="completada">Completadas</option>
+            <option value="pendiente">Pendientes</option>
+        </select>
+    </div>
+
+
+    <div id="listaTareas" class="task-list"></div>
+
+
+</body>
+
+</html>
