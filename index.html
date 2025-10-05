@@ -1,41 +1,55 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Organizador de Tareas</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizador de Tareas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="script.js" defer></script>
 </head>
 
 <body>
-     <h1>Organizador de Tareas</h1>
-    <form id="formTareas" class="task-form">
+  <div class="contenedor-principal">
+    <main>
+      <h1>Organizador de Tareas</h1>
+
+      <form id="formTareas" class="task-form">
         <input type="text" id="titulo" placeholder="Título de la tarea" required>
         <textarea id="descripcion" placeholder="Descripción"></textarea>
         <input type="date" id="fecha" required>
         <button type="submit">Agregar tarea</button>
-    </form>
-    <div class="controls">
+      </form>
+
+      <div class="controls">
         <label>Ordenar por:</label>
         <select id="ordenar">
-            <option value="fecha">Fecha</option>
-            <option value="titulo">Título</option>
+          <option value="fecha">Fecha</option>
+          <option value="titulo">Título</option>
         </select>
 
         <label>Mostrar:</label>
         <select id="filtro">
-            <option value="all">Todas</option>
-            <option value="completada">Completadas</option>
-            <option value="pendiente">Pendientes</option>
+          <option value="all">Todas</option>
+          <option value="completada">Completadas</option>
+          <option value="pendiente">Pendientes</option>
         </select>
-    </div>
+      </div>
 
+      <div id="listaTareas" class="task-list"></div>
+    </main>
 
-    <div id="listaTareas" class="task-list"></div>
+    <aside class="panel-frase">
+      <section id="frase-motivacional" class="frase-motivacional">
+        <p class="texto-frase">Cargando frase motivacional...</p>
+        <button id="btn-nueva-frase" class="btn-nueva-frase">🔁 Nueva frase</button>
+      </section>
+    </aside>
+  </div>
 
-
+  <footer class="footer">
+    <p>Organizador de Tareas — Proyecto educativo JavaScript</p>
+    <button id="toggle-dark" class="btn-dark">🌙 Modo oscuro</button>
+  </footer>
 </body>
-
 </html>

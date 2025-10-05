@@ -42,59 +42,114 @@ h1 {
   background: #2980b9;
 }
 
+/* --- Animación Fade In --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* --- Cards de tareas --- */
 .task-list {
-  max-width: 600px;
+  max-width: 900px;
   margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
 }
 
 .tarea {
   background: #fff;
-  margin-bottom: 15px;
+  width: 260px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   padding: 15px;
-  border-radius: 8px;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.1);
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.tarea-info {
-  max-width: 70%;
+.tarea:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
-.tarea-titulo {
-  font-weight: bold;
-  margin: 0 0 5px;
+/* --- Tareas completadas --- */
+.tarea.completada {
+  background: #e9f7ef; /* verde claro */
+  border-left: 5px solid #2ecc71;
+  opacity: 1;
+  position: relative;
 }
 
-.tarea-fecha {
-  font-size: 0.9em;
-  color: #666;
+.tarea.completada::before {
+  content: "✅";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.2em;
+  opacity: 0.8;
 }
 
 .tarea.completada .tarea-titulo,
 .tarea.completada .tarea-desc {
   text-decoration: line-through;
+  color: #27ae60;
+}
+
+/* --- Contenido de la tarea --- */
+.tarea-titulo {
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 6px;
+}
+
+.tarea-desc {
+  color: #555;
+  font-size: 0.9em;
+  margin-bottom: 8px;
+}
+
+.tarea-fecha {
+  font-size: 0.85em;
   color: #888;
 }
 
-.acciones button {
-  margin-left: 5px;
-  padding: 6px 10px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 0.9em;
+/* --- Botones --- */
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .btn-completada {
   background: #2ecc71;
   color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
 }
 
 .btn-eliminar {
   background: #e74c3c;
   color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
 }
 
 .controls {
@@ -110,3 +165,138 @@ h1 {
   border-radius: 5px;
   border: 1px solid #ccc;
 }
+
+.footer {
+  margin-top: 25px;        /* más compacto */
+  padding: 12px;
+  background: #2c3e50;
+  color: white;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 0.9em;        /* texto un poco más chico */
+}
+
+.contenedor-principal {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Contenido principal */
+.contenedor-principal main {
+  flex: 1;
+  max-width: 600px;
+}
+
+/* Panel lateral (frase motivacional) */
+.panel-frase {
+  width: 260px;
+  position: sticky;
+  top: 20px;
+}
+
+.frase-motivacional {
+  background: #ecf0f1;
+  border-left: 4px solid #3498db;
+  border-radius: 6px;
+  padding: 12px 14px;
+  color: #2c3e50;
+  font-size: 0.9em;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.frase-motivacional .frase-original {
+  font-style: italic;
+  margin-bottom: 6px;
+}
+
+.frase-motivacional .frase-traducida {
+  font-style: italic;
+  color: #34495e;
+  font-size: 0.9em;
+}
+
+.frase-motivacional .autor-frase {
+  font-size: 0.8em;
+  color: #666;
+}
+
+.frase-motivacional .idioma-label {
+  font-size: 0.7em;
+  color: #888;
+  margin-top: -4px;
+}
+
+/* Botón “Nueva frase” */
+.btn-nueva-frase {
+  margin-top: 8px;
+  padding: 6px 12px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background 0.3s;
+}
+
+.btn-nueva-frase:hover {
+  background: #2980b9;
+}
+
+.btn-dark {
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 6px 12px;
+  margin-left: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.btn-dark:hover {
+  background: #2980b9;
+}
+
+body.dark-mode {
+  background: #1e1e1e;
+  color: #f5f5f5;
+}
+
+body.dark-mode .task-form,
+body.dark-mode .tarea,
+body.dark-mode .frase-motivacional {
+  background: #2b2b2b;
+  color: #f5f5f5;
+  box-shadow: 0 2px 8px rgba(255,255,255,0.05);
+  border-color: #555;
+}
+
+body.dark-mode h1 {
+  color: #f5f5f5;
+}
+
+body.dark-mode .footer {
+  background: #111;
+  color: #ddd;
+}
+
+body.dark-mode .btn-completada {
+  background: #27ae60;
+}
+
+body.dark-mode .btn-eliminar {
+  background: #c0392b;
+}
+
+body.dark-mode .btn-nueva-frase {
+  background: #2980b9;
+}
+
+body.dark-mode .btn-dark {
+  background: #444;
+  color: #fff;
+} 
